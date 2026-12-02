@@ -10,7 +10,7 @@ GenTrack is a simple mobile application developed using Flutter and Dart. It hel
 - Enter the current meter reading.
 - Calculate electricity consumption.
 - Calculate the estimated electricity bill.
-- Display the bill results on a separate page.
+- Display the results on a separate page.
 - Navigate back to the home page.
 
 ## Application Pages
@@ -20,7 +20,7 @@ GenTrack is a simple mobile application developed using Flutter and Dart. It hel
 - Allows users to enter previous and current meter readings.
 - Includes a Calculate Bill button.
 
-**2. Bill Result Page**
+**2. Result Page**
 - Displays electricity consumption.
 - Displays the estimated electricity bill.
 - Includes a Back to Home button.
@@ -46,9 +46,11 @@ The application calculates electricity consumption and the estimated bill using 
 ## Project Structure
 - `main.dart`: Starts the application.
 - `home.dart`: Contains the home page and calculation logic.
-- `bill_result.dart`: Displays the bill results.
+- `result.dart`: Displays the bill results.
 - `item.dart`: Stores the electricity price.
 
 ## Project Information
+- **Project Name:** GenTrack
+- **Project Type:** Individual Mobile Application Project.
 - **Project Name:** GenTrack
 - **Project Type:** Individual Mobile Application Project.
