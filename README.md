@@ -52,5 +52,3 @@ The application calculates electricity consumption and the estimated bill using 
 ## Project Information
 - **Project Name:** GenTrack
 - **Project Type:** Individual Mobile Application Project.
-- **Project Name:** GenTrack
-- **Project Type:** Individual Mobile Application Project.
