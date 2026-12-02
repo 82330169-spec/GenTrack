@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'item.dart';
+import 'result.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -13,41 +14,37 @@ class _HomeState extends State<Home> {
   final previousController = TextEditingController();
   final currentController = TextEditingController();
 
-
-  double consumption = 0;
-  double bill = 0;
-  bool calculated = false;
-
-
   void calculateBill() {
+
     double previous =
         double.tryParse(previousController.text) ?? 0;
 
     double current =
         double.tryParse(currentController.text) ?? 0;
 
-    setState(() {
-      if (current >= previous) {
-        consumption = current - previous;
-        bill = consumption * electricity.price;
-      } else {
-        consumption = 0;
-        bill = 0;
-      }
+    double consumption = 0;
+    double bill = 0;
 
-      calculated = true;
-    });
+    if (current >= previous) {
+      consumption = current - previous;
+      bill = consumption * electricity.price;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ResultPage(
+          consumption: consumption,
+          bill: bill,
+        ),
+      ),
+    );
   }
-
 
   void resetValues() {
     setState(() {
       previousController.clear();
       currentController.clear();
-
-      consumption = 0;
-      bill = 0;
-      calculated = false;
     });
   }
 
@@ -68,7 +65,6 @@ class _HomeState extends State<Home> {
         centerTitle: true,
         backgroundColor: const Color(0xFF173B65),
         foregroundColor: Colors.white,
-
         actions: [
           IconButton(
             onPressed: resetValues,
@@ -144,7 +140,8 @@ class _HomeState extends State<Home> {
 
                   TextField(
                     controller: previousController,
-                    keyboardType: const TextInputType.numberWithOptions(
+                    keyboardType:
+                    const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
                     decoration: const InputDecoration(
@@ -157,6 +154,7 @@ class _HomeState extends State<Home> {
                   ),
 
                   const SizedBox(height: 20),
+
                   const Text(
                     'Current Meter Reading',
                     style: TextStyle(
@@ -169,7 +167,8 @@ class _HomeState extends State<Home> {
 
                   TextField(
                     controller: currentController,
-                    keyboardType: const TextInputType.numberWithOptions(
+                    keyboardType:
+                    const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
                     decoration: const InputDecoration(
@@ -201,52 +200,6 @@ class _HomeState extends State<Home> {
                   ),
 
                   const SizedBox(height: 20),
-
-
-                  if (calculated)
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(20),
-
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-
-                            const Text(
-                              'Bill Summary',
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-
-                            const SizedBox(height: 20),
-
-
-                            Text(
-                              'Electricity Consumption: '
-                                  '$consumption kWh',
-                              style: const TextStyle(fontSize: 16),
-                            ),
-
-                            const SizedBox(height: 15),
-
-
-                            Text(
-                              'Estimated Bill: '
-                                  '\$${bill.toStringAsFixed(2)}',
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF173B65),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -255,7 +208,6 @@ class _HomeState extends State<Home> {
       ),
     );
   }
-
 
   @override
   void dispose() {
